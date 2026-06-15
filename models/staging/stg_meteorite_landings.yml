@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_meteorite_landings
+    description: "Cleaned and typed meteorite landing records from NASA"
+    columns:
+      - name: meteorite_id
+        description: "Unique identifier for each meteorite"
+        data_tests:
+          - unique
+          - not_null
+      - name: meteorite_name
+        data_tests:
+          - not_null
+      - name: fall_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Fell', 'Found']
+      - name: mass_grams
+        description: "Mass in grams — can be null for unweighed meteorites"

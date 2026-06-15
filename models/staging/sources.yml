@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: main
+    description: "Raw NASA meteorite landing data loaded via dbt seed"
+    tables:
+      - name: meteorite_landings
+        description: "45,716 recorded meteorite landings from The Meteoritical Society"
+        columns:
+          - name: name
+            description: "Name of the meteorite"
+          - name: id
+            description: "Unique identifier"
+          - name: nametype
+            description: "Whether the meteorite is valid or relict"
+          - name: recclass
+            description: "Classification of the meteorite"
+          - name: mass (g)
+            description: "Mass of the meteorite in grams"
+          - name: fall
+            description: "Whether the meteorite was seen falling (Fell) or discovered after (Found)"
+          - name: year
+            description: "Year the meteorite landed or was found"
+          - name: reclat
+            description: "Latitude of landing location"
+          - name: reclong
+            description: "Longitude of landing location"
