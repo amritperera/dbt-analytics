@@ -1,8 +1,8 @@
 # dbt-analytics
 
-A data modeling project using dbt and DuckDB built on NASA's public meteorite 
-landings dataset (45,716 records). Covers the full modern analytics engineering 
-workflow: raw source data → cleaned staging models → business-ready marts, with 
+A data modeling project using dbt and DuckDB built on NASA's public meteorite
+landings dataset (45,716 records). Covers the full modern analytics engineering
+workflow: raw source data → cleaned staging models → business-ready marts, with
 tests and auto-generated documentation throughout.
 
 ---
@@ -13,12 +13,31 @@ tests and auto-generated documentation throughout.
 
 ---
 
-## What this project covers
+## Models
 
-- **Staging layer** — typed, renamed, and cleaned source data
-- **Mart layer** — business-level fact table with derived fields (size category, era)
-- **dbt tests** — not_null, unique, accepted_values on key columns
-- **dbt docs** — auto-generated lineage graph and column-level documentation
+### Staging
+| Model | Description |
+|---|---|
+| `stg_meteorite_landings` | Cleaned and typed source data — 45,716 records |
+
+### Marts
+| Model | Description |
+|---|---|
+| `fct_meteorite_landings` | Business-ready fact table with size category and era fields |
+| `dim_classifications` | Summary statistics grouped by meteorite classification type |
+| `fct_landings_by_era` | Aggregated counts and mass stats by historical era and size |
+
+---
+
+## Key findings
+
+- **L chondrites** are the most common meteorite classification by far
+- The majority of recorded landings are **Found** rather than witnessed falling
+- **Large meteorites (10kg+)** are disproportionately represented in pre-1900 records
+- Modern era (2000+) shows a spike in total recorded landings driven by improved
+  detection and Antarctic search programs
+
+---
 
 ## Stack
 
@@ -27,10 +46,9 @@ tests and auto-generated documentation throughout.
 | dbt Core 1.11 | Transformation and modeling |
 | DuckDB | Local analytical database (zero setup) |
 | SQL | Query logic |
-| Git | Version control |
+| Git + GitHub | Version control |
 
-## Project structure    
-
+## Project structure
 dbt-analytics/
 
 ├── models/
@@ -45,7 +63,13 @@ dbt-analytics/
 
 │   └── marts/
 
-│       └── fct_meteorite_landings.sql
+│       ├── schema.yml
+
+│       ├── fct_meteorite_landings.sql
+
+│       ├── dim_classifications.sql
+
+│       └── fct_landings_by_era.sql
 
 ├── seeds/
 
@@ -53,23 +77,20 @@ dbt-analytics/
 
 └── dbt_project.yml
 
-## Key modeling decisions
+## Tests
 
-- Null IDs filtered out at staging to ensure referential integrity
-- Mass converted from grams to kg as a derived field in the mart
-- Meteorites categorized by size (Micro / Small / Medium / Large)
-- Landings grouped into historical eras for trend analysis
-- Year capped at 2026 to exclude data entry errors
+13/13 passing across all models covering uniqueness, nullability,
+and accepted value constraints.
 
 ## Status
 
 - [x] Dataset selected and loaded (45,716 NASA meteorite records)
 - [x] Staging models complete
-- [x] Mart models complete
-- [x] dbt tests passing (4/4)
+- [x] Mart models complete (3 marts)
+- [x] dbt tests passing (13/13)
 - [x] Docs generated and lineage graph captured
 
 ---
 
-*Part of my data engineering portfolio — see 
+*Part of my data engineering portfolio — see
 [github.com/amritperera](https://github.com/amritperera) for more.*
