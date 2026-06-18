@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: fct_meteorite_landings
+    description: "Business-ready meteorite landing records with derived size and era fields"
+    columns:
+      - name: meteorite_id
+        description: "Unique identifier"
+        data_tests:
+          - unique
+          - not_null
+      - name: size_category
+        description: "Categorized size bucket based on mass"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Micro (< 10g)', 'Small (10g - 1kg)', 'Medium (1kg - 10kg)', 'Large (10kg+)', 'Unknown']
+      - name: era
+        description: "Historical era grouping based on year landed"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Pre-1800', '1800s', 'Early 1900s', 'Late 1900s', 'Modern (2000+)']
+
+  - name: dim_classifications
+    description: "Summary statistics by meteorite classification type"
+    columns:
+      - name: classification
+        description: "Meteorite classification from The Meteoritical Society"
+        data_tests:
+          - unique
+          - not_null
+      - name: total_meteorites
+        description: "Total count of meteorites in this classification"
+        data_tests:
+          - not_null
+
+  - name: fct_landings_by_era
+    description: "Aggregated meteorite landing counts and mass statistics by era and size category"
+    columns:
+      - name: era
+        description: "Historical era grouping"
+        data_tests:
+          - not_null
+      - name: total_meteorites
+        description: "Total meteorites in this era and size category combination"
+        data_tests:
+          - not_null
